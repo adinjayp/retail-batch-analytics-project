@@ -43,6 +43,26 @@ services:
       retries: 5
     restart: unless-stopped
 
+  file-watcher:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.watcher
+    container_name: batch_file_watcher
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: '5432'
+      POSTGRES_USER: pipeline_user
+      POSTGRES_PASSWORD: pipeline_pass
+      POSTGRES_DB: batch_pipeline
+      WATCH_DIR: /data/landing
+      POLL_INTERVAL: '10'
+    volumes:
+      - ./data/landing:/data/landing
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
   airflow-init:
     <<: *airflow-common
     container_name: batch_airflow_init
@@ -50,14 +70,14 @@ services:
     command:
       - -c
       - |
-        airflow db init
+        airflow db migrate
         airflow users create \
           --username admin \
           --password admin \
           --firstname Admin \
           --lastname User \
           --role Admin \
-          --email admin@pipeline.local
+          --email admin@pipeline.local 2>/dev/null || true
         echo "Airflow initialized."
     restart: "no"
 

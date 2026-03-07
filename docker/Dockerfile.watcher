@@ -1,0 +1,18 @@
+FROM python:3.12-slim
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libpq-dev build-essential \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN pip install --no-cache-dir \
+    psycopg2-binary \
+    pandas \
+    openpyxl \
+    watchdog
+
+COPY scripts/file_loader.py /opt/scripts/file_loader.py
+COPY scripts/file_watcher.py /opt/scripts/file_watcher.py
+
+WORKDIR /opt/scripts
+
+CMD ["python", "file_watcher.py"]
