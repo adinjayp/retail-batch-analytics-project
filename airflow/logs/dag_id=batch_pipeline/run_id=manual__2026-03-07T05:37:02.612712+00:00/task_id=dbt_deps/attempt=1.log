@@ -1,0 +1,31 @@
+[2026-03-07T05:37:06.984+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-03-07T05:37:07.035+0000] {taskinstance.py:2613} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: batch_pipeline.dbt_deps manual__2026-03-07T05:37:02.612712+00:00 [queued]>
+[2026-03-07T05:37:07.053+0000] {taskinstance.py:2613} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: batch_pipeline.dbt_deps manual__2026-03-07T05:37:02.612712+00:00 [queued]>
+[2026-03-07T05:37:07.054+0000] {taskinstance.py:2866} INFO - Starting attempt 1 of 2
+[2026-03-07T05:37:07.075+0000] {taskinstance.py:2889} INFO - Executing <Task(BashOperator): dbt_deps> on 2026-03-07 05:37:02.612712+00:00
+[2026-03-07T05:37:07.094+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'batch_pipeline', 'dbt_deps', 'manual__2026-03-07T05:37:02.612712+00:00', '--job-id', '22', '--raw', '--subdir', 'DAGS_FOLDER/batch_pipeline_dag.py', '--cfg-path', '/tmp/tmpt5jd0u7d']
+[2026-03-07T05:37:07.098+0000] {standard_task_runner.py:105} INFO - Job 22: Subtask dbt_deps
+[2026-03-07T05:37:07.099+0000] {logging_mixin.py:190} WARNING - /home/airflow/.local/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py:70 DeprecationWarning: This process (pid=535) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-03-07T05:37:07.100+0000] {standard_task_runner.py:72} INFO - Started process 536 to run task
+[2026-03-07T05:37:07.295+0000] {task_command.py:467} INFO - Running <TaskInstance: batch_pipeline.dbt_deps manual__2026-03-07T05:37:02.612712+00:00 [running]> on host f3a4a744fe76
+[2026-03-07T05:37:07.492+0000] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='batch_pipeline' AIRFLOW_CTX_TASK_ID='dbt_deps' AIRFLOW_CTX_EXECUTION_DATE='2026-03-07T05:37:02.612712+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-03-07T05:37:02.612712+00:00'
+[2026-03-07T05:37:07.493+0000] {taskinstance.py:731} INFO - ::endgroup::
+[2026-03-07T05:37:07.510+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-03-07T05:37:07.511+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /opt/dbt/batch_pipeline && dbt deps --profiles-dir /opt/dbt --log-path /tmp/dbt_logs']
+[2026-03-07T05:37:07.526+0000] {subprocess.py:99} INFO - Output:
+[2026-03-07T05:37:12.653+0000] {subprocess.py:106} INFO - [0m05:37:12  Running with dbt=1.11.7
+[2026-03-07T05:37:13.986+0000] {subprocess.py:106} INFO - [0m05:37:13  Installing dbt-labs/dbt_utils
+[2026-03-07T05:37:14.360+0000] {subprocess.py:106} INFO - [0m05:37:14  Installed from version 1.3.3
+[2026-03-07T05:37:14.361+0000] {subprocess.py:106} INFO - [0m05:37:14  Up to date!
+[2026-03-07T05:37:14.361+0000] {subprocess.py:106} INFO - [0m05:37:14  Installing metaplane/dbt_expectations
+[2026-03-07T05:37:15.157+0000] {subprocess.py:106} INFO - [0m05:37:15  Installed from version 0.10.10
+[2026-03-07T05:37:15.157+0000] {subprocess.py:106} INFO - [0m05:37:15  Up to date!
+[2026-03-07T05:37:15.158+0000] {subprocess.py:106} INFO - [0m05:37:15  Installing godatadriven/dbt_date
+[2026-03-07T05:37:15.398+0000] {subprocess.py:106} INFO - [0m05:37:15  Installed from version 0.17.1
+[2026-03-07T05:37:15.399+0000] {subprocess.py:106} INFO - [0m05:37:15  Up to date!
+[2026-03-07T05:37:15.843+0000] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-03-07T05:37:15.913+0000] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-03-07T05:37:15.914+0000] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=batch_pipeline, task_id=dbt_deps, run_id=manual__2026-03-07T05:37:02.612712+00:00, execution_date=20260307T053702, start_date=20260307T053707, end_date=20260307T053715
+[2026-03-07T05:37:15.941+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-03-07T05:37:15.991+0000] {taskinstance.py:3895} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-03-07T05:37:16.011+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

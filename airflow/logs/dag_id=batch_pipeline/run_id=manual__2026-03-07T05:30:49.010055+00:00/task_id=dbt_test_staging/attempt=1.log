@@ -13,3 +13,67 @@
 [2026-03-07T05:33:53.203+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
 [2026-03-07T05:33:53.204+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /opt/dbt/batch_pipeline && dbt test --select staging --profiles-dir /opt/dbt --log-path /tmp/dbt_logs']
 [2026-03-07T05:33:53.225+0000] {subprocess.py:99} INFO - Output:
+[2026-03-07T05:33:57.606+0000] {subprocess.py:106} INFO - [0m05:33:57  Running with dbt=1.11.7
+[2026-03-07T05:33:58.062+0000] {subprocess.py:106} INFO - [0m05:33:58  Registered adapter: postgres=1.10.0
+[2026-03-07T05:33:59.169+0000] {subprocess.py:106} INFO - [0m05:33:59  Found 9 models, 34 data tests, 5 sources, 857 macros
+[2026-03-07T05:33:59.173+0000] {subprocess.py:106} INFO - [0m05:33:59
+[2026-03-07T05:33:59.174+0000] {subprocess.py:106} INFO - [0m05:33:59  Concurrency: 4 threads (target='dev')
+[2026-03-07T05:33:59.174+0000] {subprocess.py:106} INFO - [0m05:33:59
+[2026-03-07T05:33:59.345+0000] {subprocess.py:106} INFO - [0m05:33:59  1 of 23 START test accepted_values_stg_orders_order_status__pending__processing__shipped__delivered__cancelled__refunded  [RUN]
+[2026-03-07T05:33:59.346+0000] {subprocess.py:106} INFO - [0m05:33:59  2 of 23 START test not_null_stg_customers_customer_id .......................... [RUN]
+[2026-03-07T05:33:59.348+0000] {subprocess.py:106} INFO - [0m05:33:59  3 of 23 START test not_null_stg_customers_email ................................ [RUN]
+[2026-03-07T05:33:59.350+0000] {subprocess.py:106} INFO - [0m05:33:59  4 of 23 START test not_null_stg_order_items_order_id ........................... [RUN]
+[2026-03-07T05:33:59.506+0000] {subprocess.py:106} INFO - [0m05:33:59  3 of 23 PASS not_null_stg_customers_email ...................................... [[32mPASS[0m in 0.16s]
+[2026-03-07T05:33:59.508+0000] {subprocess.py:106} INFO - [0m05:33:59  5 of 23 START test not_null_stg_order_items_order_item_id ...................... [RUN]
+[2026-03-07T05:33:59.529+0000] {subprocess.py:106} INFO - [0m05:33:59  2 of 23 PASS not_null_stg_customers_customer_id ................................ [[32mPASS[0m in 0.18s]
+[2026-03-07T05:33:59.532+0000] {subprocess.py:106} INFO - [0m05:33:59  4 of 23 PASS not_null_stg_order_items_order_id ................................. [[32mPASS[0m in 0.17s]
+[2026-03-07T05:33:59.533+0000] {subprocess.py:106} INFO - [0m05:33:59  6 of 23 START test not_null_stg_order_items_product_id ......................... [RUN]
+[2026-03-07T05:33:59.535+0000] {subprocess.py:106} INFO - [0m05:33:59  1 of 23 PASS accepted_values_stg_orders_order_status__pending__processing__shipped__delivered__cancelled__refunded  [[32mPASS[0m in 0.19s]
+[2026-03-07T05:33:59.540+0000] {subprocess.py:106} INFO - [0m05:33:59  7 of 23 START test not_null_stg_orders_customer_id ............................. [RUN]
+[2026-03-07T05:33:59.549+0000] {subprocess.py:106} INFO - [0m05:33:59  8 of 23 START test not_null_stg_orders_order_id ................................ [RUN]
+[2026-03-07T05:33:59.577+0000] {subprocess.py:106} INFO - [0m05:33:59  5 of 23 PASS not_null_stg_order_items_order_item_id ............................ [[32mPASS[0m in 0.07s]
+[2026-03-07T05:33:59.582+0000] {subprocess.py:106} INFO - [0m05:33:59  9 of 23 START test not_null_stg_products_product_id ............................ [RUN]
+[2026-03-07T05:33:59.609+0000] {subprocess.py:106} INFO - [0m05:33:59  7 of 23 PASS not_null_stg_orders_customer_id ................................... [[32mPASS[0m in 0.06s]
+[2026-03-07T05:33:59.611+0000] {subprocess.py:106} INFO - [0m05:33:59  6 of 23 PASS not_null_stg_order_items_product_id ............................... [[32mPASS[0m in 0.07s]
+[2026-03-07T05:33:59.615+0000] {subprocess.py:106} INFO - [0m05:33:59  8 of 23 PASS not_null_stg_orders_order_id ...................................... [[32mPASS[0m in 0.06s]
+[2026-03-07T05:33:59.616+0000] {subprocess.py:106} INFO - [0m05:33:59  10 of 23 START test source_not_null_raw_customers_customer_id .................. [RUN]
+[2026-03-07T05:33:59.620+0000] {subprocess.py:106} INFO - [0m05:33:59  11 of 23 START test source_not_null_raw_customers_email ........................ [RUN]
+[2026-03-07T05:33:59.621+0000] {subprocess.py:106} INFO - [0m05:33:59  12 of 23 START test source_not_null_raw_file_load_log_load_id .................. [RUN]
+[2026-03-07T05:33:59.649+0000] {subprocess.py:106} INFO - [0m05:33:59  9 of 23 PASS not_null_stg_products_product_id .................................. [[32mPASS[0m in 0.07s]
+[2026-03-07T05:33:59.651+0000] {subprocess.py:106} INFO - [0m05:33:59  13 of 23 START test source_not_null_raw_order_items_order_id ................... [RUN]
+[2026-03-07T05:33:59.676+0000] {subprocess.py:106} INFO - [0m05:33:59  10 of 23 PASS source_not_null_raw_customers_customer_id ........................ [[32mPASS[0m in 0.06s]
+[2026-03-07T05:33:59.682+0000] {subprocess.py:106} INFO - [0m05:33:59  14 of 23 START test source_not_null_raw_order_items_order_item_id .............. [RUN]
+[2026-03-07T05:33:59.709+0000] {subprocess.py:106} INFO - [0m05:33:59  12 of 23 PASS source_not_null_raw_file_load_log_load_id ........................ [[32mPASS[0m in 0.09s]
+[2026-03-07T05:33:59.715+0000] {subprocess.py:106} INFO - [0m05:33:59  11 of 23 PASS source_not_null_raw_customers_email .............................. [[32mPASS[0m in 0.09s]
+[2026-03-07T05:33:59.717+0000] {subprocess.py:106} INFO - [0m05:33:59  13 of 23 PASS source_not_null_raw_order_items_order_id ......................... [[32mPASS[0m in 0.06s]
+[2026-03-07T05:33:59.719+0000] {subprocess.py:106} INFO - [0m05:33:59  15 of 23 START test source_not_null_raw_orders_customer_id ..................... [RUN]
+[2026-03-07T05:33:59.725+0000] {subprocess.py:106} INFO - [0m05:33:59  16 of 23 START test source_not_null_raw_orders_order_id ........................ [RUN]
+[2026-03-07T05:33:59.733+0000] {subprocess.py:106} INFO - [0m05:33:59  17 of 23 START test source_not_null_raw_products_product_id .................... [RUN]
+[2026-03-07T05:33:59.741+0000] {subprocess.py:106} INFO - [0m05:33:59  14 of 23 PASS source_not_null_raw_order_items_order_item_id .................... [[32mPASS[0m in 0.06s]
+[2026-03-07T05:33:59.756+0000] {subprocess.py:106} INFO - [0m05:33:59  18 of 23 START test source_unique_raw_file_load_log_load_id .................... [RUN]
+[2026-03-07T05:33:59.787+0000] {subprocess.py:106} INFO - [0m05:33:59  17 of 23 PASS source_not_null_raw_products_product_id .......................... [[32mPASS[0m in 0.05s]
+[2026-03-07T05:33:59.790+0000] {subprocess.py:106} INFO - [0m05:33:59  15 of 23 PASS source_not_null_raw_orders_customer_id ........................... [[32mPASS[0m in 0.07s]
+[2026-03-07T05:33:59.794+0000] {subprocess.py:106} INFO - [0m05:33:59  19 of 23 START test unique_stg_customers_customer_id ........................... [RUN]
+[2026-03-07T05:33:59.796+0000] {subprocess.py:106} INFO - [0m05:33:59  16 of 23 PASS source_not_null_raw_orders_order_id .............................. [[32mPASS[0m in 0.07s]
+[2026-03-07T05:33:59.797+0000] {subprocess.py:106} INFO - [0m05:33:59  20 of 23 START test unique_stg_customers_email ................................. [RUN]
+[2026-03-07T05:33:59.806+0000] {subprocess.py:106} INFO - [0m05:33:59  21 of 23 START test unique_stg_order_items_order_item_id ....................... [RUN]
+[2026-03-07T05:33:59.827+0000] {subprocess.py:106} INFO - [0m05:33:59  18 of 23 PASS source_unique_raw_file_load_log_load_id .......................... [[32mPASS[0m in 0.07s]
+[2026-03-07T05:33:59.838+0000] {subprocess.py:106} INFO - [0m05:33:59  22 of 23 START test unique_stg_orders_order_id ................................. [RUN]
+[2026-03-07T05:33:59.864+0000] {subprocess.py:106} INFO - [0m05:33:59  19 of 23 PASS unique_stg_customers_customer_id ................................. [[32mPASS[0m in 0.07s]
+[2026-03-07T05:33:59.866+0000] {subprocess.py:106} INFO - [0m05:33:59  23 of 23 START test unique_stg_products_product_id ............................. [RUN]
+[2026-03-07T05:33:59.871+0000] {subprocess.py:106} INFO - [0m05:33:59  20 of 23 PASS unique_stg_customers_email ....................................... [[32mPASS[0m in 0.07s]
+[2026-03-07T05:33:59.882+0000] {subprocess.py:106} INFO - [0m05:33:59  21 of 23 PASS unique_stg_order_items_order_item_id ............................. [[32mPASS[0m in 0.07s]
+[2026-03-07T05:33:59.887+0000] {subprocess.py:106} INFO - [0m05:33:59  22 of 23 PASS unique_stg_orders_order_id ....................................... [[32mPASS[0m in 0.05s]
+[2026-03-07T05:33:59.906+0000] {subprocess.py:106} INFO - [0m05:33:59  23 of 23 PASS unique_stg_products_product_id ................................... [[32mPASS[0m in 0.04s]
+[2026-03-07T05:33:59.922+0000] {subprocess.py:106} INFO - [0m05:33:59
+[2026-03-07T05:33:59.922+0000] {subprocess.py:106} INFO - [0m05:33:59  Finished running 23 data tests in 0 hours 0 minutes and 0.75 seconds (0.75s).
+[2026-03-07T05:33:59.981+0000] {subprocess.py:106} INFO - [0m05:33:59
+[2026-03-07T05:33:59.982+0000] {subprocess.py:106} INFO - [0m05:33:59  [32mCompleted successfully[0m
+[2026-03-07T05:33:59.982+0000] {subprocess.py:106} INFO - [0m05:33:59
+[2026-03-07T05:33:59.982+0000] {subprocess.py:106} INFO - [0m05:33:59  Done. PASS=23 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=23
+[2026-03-07T05:34:00.285+0000] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-03-07T05:34:00.337+0000] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-03-07T05:34:00.338+0000] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=batch_pipeline, task_id=dbt_test_staging, run_id=manual__2026-03-07T05:30:49.010055+00:00, execution_date=20260307T053049, start_date=20260307T053352, end_date=20260307T053400
+[2026-03-07T05:34:00.383+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-03-07T05:34:00.425+0000] {taskinstance.py:3895} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-03-07T05:34:00.430+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

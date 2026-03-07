@@ -1,0 +1,45 @@
+[2026-03-07T05:34:18.127+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-03-07T05:34:18.154+0000] {taskinstance.py:2613} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: batch_pipeline.dbt_test_marts manual__2026-03-07T05:30:49.010055+00:00 [queued]>
+[2026-03-07T05:34:18.165+0000] {taskinstance.py:2613} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: batch_pipeline.dbt_test_marts manual__2026-03-07T05:30:49.010055+00:00 [queued]>
+[2026-03-07T05:34:18.165+0000] {taskinstance.py:2866} INFO - Starting attempt 1 of 2
+[2026-03-07T05:34:18.184+0000] {taskinstance.py:2889} INFO - Executing <Task(BashOperator): dbt_test_marts> on 2026-03-07 05:30:49.010055+00:00
+[2026-03-07T05:34:18.192+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'batch_pipeline', 'dbt_test_marts', 'manual__2026-03-07T05:30:49.010055+00:00', '--job-id', '19', '--raw', '--subdir', 'DAGS_FOLDER/batch_pipeline_dag.py', '--cfg-path', '/tmp/tmpupogu2un']
+[2026-03-07T05:34:18.195+0000] {standard_task_runner.py:105} INFO - Job 19: Subtask dbt_test_marts
+[2026-03-07T05:34:18.195+0000] {logging_mixin.py:190} WARNING - /home/airflow/.local/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py:70 DeprecationWarning: This process (pid=471) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-03-07T05:34:18.196+0000] {standard_task_runner.py:72} INFO - Started process 475 to run task
+[2026-03-07T05:34:18.278+0000] {task_command.py:467} INFO - Running <TaskInstance: batch_pipeline.dbt_test_marts manual__2026-03-07T05:30:49.010055+00:00 [running]> on host f3a4a744fe76
+[2026-03-07T05:34:18.491+0000] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='batch_pipeline' AIRFLOW_CTX_TASK_ID='dbt_test_marts' AIRFLOW_CTX_EXECUTION_DATE='2026-03-07T05:30:49.010055+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-03-07T05:30:49.010055+00:00'
+[2026-03-07T05:34:18.491+0000] {taskinstance.py:731} INFO - ::endgroup::
+[2026-03-07T05:34:18.504+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-03-07T05:34:18.505+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /opt/dbt/batch_pipeline && dbt test --select marts --profiles-dir /opt/dbt --log-path /tmp/dbt_logs']
+[2026-03-07T05:34:18.515+0000] {subprocess.py:99} INFO - Output:
+[2026-03-07T05:34:20.743+0000] {subprocess.py:106} INFO - [0m05:34:20  Running with dbt=1.11.7
+[2026-03-07T05:34:20.992+0000] {subprocess.py:106} INFO - [0m05:34:20  Registered adapter: postgres=1.10.0
+[2026-03-07T05:34:21.561+0000] {subprocess.py:106} INFO - [0m05:34:21  Found 9 models, 34 data tests, 5 sources, 857 macros
+[2026-03-07T05:34:21.563+0000] {subprocess.py:106} INFO - [0m05:34:21
+[2026-03-07T05:34:21.564+0000] {subprocess.py:106} INFO - [0m05:34:21  Concurrency: 4 threads (target='dev')
+[2026-03-07T05:34:21.564+0000] {subprocess.py:106} INFO - [0m05:34:21
+[2026-03-07T05:34:21.707+0000] {subprocess.py:106} INFO - [0m05:34:21  1 of 6 START test accepted_values_dim_customers_customer_segment__prospect__new_buyer__active__loyal__vip__unknown  [RUN]
+[2026-03-07T05:34:21.711+0000] {subprocess.py:106} INFO - [0m05:34:21  2 of 6 START test not_null_dim_customers_customer_id ........................... [RUN]
+[2026-03-07T05:34:21.732+0000] {subprocess.py:106} INFO - [0m05:34:21  3 of 6 START test not_null_dim_products_product_id ............................. [RUN]
+[2026-03-07T05:34:21.737+0000] {subprocess.py:106} INFO - [0m05:34:21  4 of 6 START test not_null_fct_daily_revenue_revenue_date ...................... [RUN]
+[2026-03-07T05:34:21.925+0000] {subprocess.py:106} INFO - [0m05:34:21  1 of 6 PASS accepted_values_dim_customers_customer_segment__prospect__new_buyer__active__loyal__vip__unknown  [[32mPASS[0m in 0.22s]
+[2026-03-07T05:34:21.930+0000] {subprocess.py:106} INFO - [0m05:34:21  5 of 6 START test unique_dim_customers_customer_id ............................. [RUN]
+[2026-03-07T05:34:21.953+0000] {subprocess.py:106} INFO - [0m05:34:21  2 of 6 PASS not_null_dim_customers_customer_id ................................. [[32mPASS[0m in 0.21s]
+[2026-03-07T05:34:21.965+0000] {subprocess.py:106} INFO - [0m05:34:21  4 of 6 PASS not_null_fct_daily_revenue_revenue_date ............................ [[32mPASS[0m in 0.22s]
+[2026-03-07T05:34:21.972+0000] {subprocess.py:106} INFO - [0m05:34:21  6 of 6 START test unique_dim_products_product_id ............................... [RUN]
+[2026-03-07T05:34:21.980+0000] {subprocess.py:106} INFO - [0m05:34:21  3 of 6 PASS not_null_dim_products_product_id ................................... [[32mPASS[0m in 0.24s]
+[2026-03-07T05:34:22.023+0000] {subprocess.py:106} INFO - [0m05:34:22  5 of 6 PASS unique_dim_customers_customer_id ................................... [[32mPASS[0m in 0.08s]
+[2026-03-07T05:34:22.032+0000] {subprocess.py:106} INFO - [0m05:34:22  6 of 6 PASS unique_dim_products_product_id ..................................... [[32mPASS[0m in 0.06s]
+[2026-03-07T05:34:22.050+0000] {subprocess.py:106} INFO - [0m05:34:22
+[2026-03-07T05:34:22.050+0000] {subprocess.py:106} INFO - [0m05:34:22  Finished running 6 data tests in 0 hours 0 minutes and 0.49 seconds (0.49s).
+[2026-03-07T05:34:22.106+0000] {subprocess.py:106} INFO - [0m05:34:22
+[2026-03-07T05:34:22.106+0000] {subprocess.py:106} INFO - [0m05:34:22  [32mCompleted successfully[0m
+[2026-03-07T05:34:22.107+0000] {subprocess.py:106} INFO - [0m05:34:22
+[2026-03-07T05:34:22.107+0000] {subprocess.py:106} INFO - [0m05:34:22  Done. PASS=6 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=6
+[2026-03-07T05:34:22.402+0000] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-03-07T05:34:22.447+0000] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-03-07T05:34:22.448+0000] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=batch_pipeline, task_id=dbt_test_marts, run_id=manual__2026-03-07T05:30:49.010055+00:00, execution_date=20260307T053049, start_date=20260307T053418, end_date=20260307T053422
+[2026-03-07T05:34:22.508+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-03-07T05:34:22.541+0000] {taskinstance.py:3895} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-03-07T05:34:22.544+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

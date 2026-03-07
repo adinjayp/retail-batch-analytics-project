@@ -1,0 +1,41 @@
+[2026-03-07T05:37:17.062+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-03-07T05:37:17.122+0000] {taskinstance.py:2613} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: batch_pipeline.dbt_run_staging manual__2026-03-07T05:37:02.612712+00:00 [queued]>
+[2026-03-07T05:37:17.142+0000] {taskinstance.py:2613} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: batch_pipeline.dbt_run_staging manual__2026-03-07T05:37:02.612712+00:00 [queued]>
+[2026-03-07T05:37:17.142+0000] {taskinstance.py:2866} INFO - Starting attempt 1 of 2
+[2026-03-07T05:37:17.185+0000] {taskinstance.py:2889} INFO - Executing <Task(BashOperator): dbt_run_staging> on 2026-03-07 05:37:02.612712+00:00
+[2026-03-07T05:37:17.200+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'batch_pipeline', 'dbt_run_staging', 'manual__2026-03-07T05:37:02.612712+00:00', '--job-id', '23', '--raw', '--subdir', 'DAGS_FOLDER/batch_pipeline_dag.py', '--cfg-path', '/tmp/tmptk174doe']
+[2026-03-07T05:37:17.203+0000] {standard_task_runner.py:105} INFO - Job 23: Subtask dbt_run_staging
+[2026-03-07T05:37:17.204+0000] {logging_mixin.py:190} WARNING - /home/airflow/.local/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py:70 DeprecationWarning: This process (pid=540) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-03-07T05:37:17.205+0000] {standard_task_runner.py:72} INFO - Started process 541 to run task
+[2026-03-07T05:37:17.361+0000] {task_command.py:467} INFO - Running <TaskInstance: batch_pipeline.dbt_run_staging manual__2026-03-07T05:37:02.612712+00:00 [running]> on host f3a4a744fe76
+[2026-03-07T05:37:17.652+0000] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='batch_pipeline' AIRFLOW_CTX_TASK_ID='dbt_run_staging' AIRFLOW_CTX_EXECUTION_DATE='2026-03-07T05:37:02.612712+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-03-07T05:37:02.612712+00:00'
+[2026-03-07T05:37:17.653+0000] {taskinstance.py:731} INFO - ::endgroup::
+[2026-03-07T05:37:17.676+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-03-07T05:37:17.681+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /opt/dbt/batch_pipeline && dbt run --select staging --profiles-dir /opt/dbt --log-path /tmp/dbt_logs']
+[2026-03-07T05:37:17.696+0000] {subprocess.py:99} INFO - Output:
+[2026-03-07T05:37:21.845+0000] {subprocess.py:106} INFO - [0m05:37:21  Running with dbt=1.11.7
+[2026-03-07T05:37:22.294+0000] {subprocess.py:106} INFO - [0m05:37:22  Registered adapter: postgres=1.10.0
+[2026-03-07T05:37:23.215+0000] {subprocess.py:106} INFO - [0m05:37:23  Found 9 models, 34 data tests, 5 sources, 857 macros
+[2026-03-07T05:37:23.218+0000] {subprocess.py:106} INFO - [0m05:37:23
+[2026-03-07T05:37:23.218+0000] {subprocess.py:106} INFO - [0m05:37:23  Concurrency: 4 threads (target='dev')
+[2026-03-07T05:37:23.219+0000] {subprocess.py:106} INFO - [0m05:37:23
+[2026-03-07T05:37:23.531+0000] {subprocess.py:106} INFO - [0m05:37:23  1 of 4 START sql view model staging.stg_customers .............................. [RUN]
+[2026-03-07T05:37:23.534+0000] {subprocess.py:106} INFO - [0m05:37:23  2 of 4 START sql view model staging.stg_order_items ............................ [RUN]
+[2026-03-07T05:37:23.534+0000] {subprocess.py:106} INFO - [0m05:37:23  3 of 4 START sql view model staging.stg_orders ................................. [RUN]
+[2026-03-07T05:37:23.536+0000] {subprocess.py:106} INFO - [0m05:37:23  4 of 4 START sql view model staging.stg_products ............................... [RUN]
+[2026-03-07T05:37:24.351+0000] {subprocess.py:106} INFO - [0m05:37:24  2 of 4 OK created sql view model staging.stg_order_items ....................... [[32mCREATE VIEW[0m in 0.81s]
+[2026-03-07T05:37:24.356+0000] {subprocess.py:106} INFO - [0m05:37:24  3 of 4 OK created sql view model staging.stg_orders ............................ [[32mCREATE VIEW[0m in 0.81s]
+[2026-03-07T05:37:24.361+0000] {subprocess.py:106} INFO - [0m05:37:24  4 of 4 OK created sql view model staging.stg_products .......................... [[32mCREATE VIEW[0m in 0.81s]
+[2026-03-07T05:37:24.364+0000] {subprocess.py:106} INFO - [0m05:37:24  1 of 4 OK created sql view model staging.stg_customers ......................... [[32mCREATE VIEW[0m in 0.83s]
+[2026-03-07T05:37:24.390+0000] {subprocess.py:106} INFO - [0m05:37:24
+[2026-03-07T05:37:24.390+0000] {subprocess.py:106} INFO - [0m05:37:24  Finished running 4 view models in 0 hours 0 minutes and 1.17 seconds (1.17s).
+[2026-03-07T05:37:24.464+0000] {subprocess.py:106} INFO - [0m05:37:24
+[2026-03-07T05:37:24.465+0000] {subprocess.py:106} INFO - [0m05:37:24  [32mCompleted successfully[0m
+[2026-03-07T05:37:24.465+0000] {subprocess.py:106} INFO - [0m05:37:24
+[2026-03-07T05:37:24.466+0000] {subprocess.py:106} INFO - [0m05:37:24  Done. PASS=4 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=4
+[2026-03-07T05:37:25.338+0000] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-03-07T05:37:25.406+0000] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-03-07T05:37:25.407+0000] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=batch_pipeline, task_id=dbt_run_staging, run_id=manual__2026-03-07T05:37:02.612712+00:00, execution_date=20260307T053702, start_date=20260307T053717, end_date=20260307T053725
+[2026-03-07T05:37:25.461+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-03-07T05:37:25.522+0000] {taskinstance.py:3895} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-03-07T05:37:25.526+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

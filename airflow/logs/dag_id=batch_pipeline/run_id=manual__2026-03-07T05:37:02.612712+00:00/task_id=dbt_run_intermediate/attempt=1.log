@@ -1,0 +1,37 @@
+[2026-03-07T05:37:33.124+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-03-07T05:37:33.158+0000] {taskinstance.py:2613} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: batch_pipeline.dbt_run_intermediate manual__2026-03-07T05:37:02.612712+00:00 [queued]>
+[2026-03-07T05:37:33.172+0000] {taskinstance.py:2613} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: batch_pipeline.dbt_run_intermediate manual__2026-03-07T05:37:02.612712+00:00 [queued]>
+[2026-03-07T05:37:33.173+0000] {taskinstance.py:2866} INFO - Starting attempt 1 of 2
+[2026-03-07T05:37:33.191+0000] {taskinstance.py:2889} INFO - Executing <Task(BashOperator): dbt_run_intermediate> on 2026-03-07 05:37:02.612712+00:00
+[2026-03-07T05:37:33.204+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'batch_pipeline', 'dbt_run_intermediate', 'manual__2026-03-07T05:37:02.612712+00:00', '--job-id', '25', '--raw', '--subdir', 'DAGS_FOLDER/batch_pipeline_dag.py', '--cfg-path', '/tmp/tmpnou78t3p']
+[2026-03-07T05:37:33.207+0000] {standard_task_runner.py:105} INFO - Job 25: Subtask dbt_run_intermediate
+[2026-03-07T05:37:33.209+0000] {logging_mixin.py:190} WARNING - /home/airflow/.local/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py:70 DeprecationWarning: This process (pid=578) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-03-07T05:37:33.210+0000] {standard_task_runner.py:72} INFO - Started process 579 to run task
+[2026-03-07T05:37:33.308+0000] {task_command.py:467} INFO - Running <TaskInstance: batch_pipeline.dbt_run_intermediate manual__2026-03-07T05:37:02.612712+00:00 [running]> on host f3a4a744fe76
+[2026-03-07T05:37:33.478+0000] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='batch_pipeline' AIRFLOW_CTX_TASK_ID='dbt_run_intermediate' AIRFLOW_CTX_EXECUTION_DATE='2026-03-07T05:37:02.612712+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-03-07T05:37:02.612712+00:00'
+[2026-03-07T05:37:33.480+0000] {taskinstance.py:731} INFO - ::endgroup::
+[2026-03-07T05:37:33.497+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-03-07T05:37:33.499+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /opt/dbt/batch_pipeline && dbt run --select intermediate --profiles-dir /opt/dbt --log-path /tmp/dbt_logs']
+[2026-03-07T05:37:33.516+0000] {subprocess.py:99} INFO - Output:
+[2026-03-07T05:37:36.508+0000] {subprocess.py:106} INFO - [0m05:37:36  Running with dbt=1.11.7
+[2026-03-07T05:37:36.864+0000] {subprocess.py:106} INFO - [0m05:37:36  Registered adapter: postgres=1.10.0
+[2026-03-07T05:37:37.429+0000] {subprocess.py:106} INFO - [0m05:37:37  Found 9 models, 34 data tests, 5 sources, 857 macros
+[2026-03-07T05:37:37.432+0000] {subprocess.py:106} INFO - [0m05:37:37
+[2026-03-07T05:37:37.432+0000] {subprocess.py:106} INFO - [0m05:37:37  Concurrency: 4 threads (target='dev')
+[2026-03-07T05:37:37.433+0000] {subprocess.py:106} INFO - [0m05:37:37
+[2026-03-07T05:37:37.659+0000] {subprocess.py:106} INFO - [0m05:37:37  1 of 2 START sql table model silver.int_orders_enriched ........................ [RUN]
+[2026-03-07T05:37:37.660+0000] {subprocess.py:106} INFO - [0m05:37:37  2 of 2 START sql table model silver.int_product_performance .................... [RUN]
+[2026-03-07T05:37:38.019+0000] {subprocess.py:106} INFO - [0m05:37:38  2 of 2 OK created sql table model silver.int_product_performance ............... [[32mSELECT 15[0m in 0.35s]
+[2026-03-07T05:37:38.022+0000] {subprocess.py:106} INFO - [0m05:37:38  1 of 2 OK created sql table model silver.int_orders_enriched ................... [[32mSELECT 125[0m in 0.36s]
+[2026-03-07T05:37:38.042+0000] {subprocess.py:106} INFO - [0m05:37:38
+[2026-03-07T05:37:38.042+0000] {subprocess.py:106} INFO - [0m05:37:38  Finished running 2 table models in 0 hours 0 minutes and 0.61 seconds (0.61s).
+[2026-03-07T05:37:38.107+0000] {subprocess.py:106} INFO - [0m05:37:38
+[2026-03-07T05:37:38.107+0000] {subprocess.py:106} INFO - [0m05:37:38  [32mCompleted successfully[0m
+[2026-03-07T05:37:38.107+0000] {subprocess.py:106} INFO - [0m05:37:38
+[2026-03-07T05:37:38.108+0000] {subprocess.py:106} INFO - [0m05:37:38  Done. PASS=2 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=2
+[2026-03-07T05:37:38.534+0000] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-03-07T05:37:38.587+0000] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-03-07T05:37:38.587+0000] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=batch_pipeline, task_id=dbt_run_intermediate, run_id=manual__2026-03-07T05:37:02.612712+00:00, execution_date=20260307T053702, start_date=20260307T053733, end_date=20260307T053738
+[2026-03-07T05:37:38.653+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-03-07T05:37:38.701+0000] {taskinstance.py:3895} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-03-07T05:37:38.709+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

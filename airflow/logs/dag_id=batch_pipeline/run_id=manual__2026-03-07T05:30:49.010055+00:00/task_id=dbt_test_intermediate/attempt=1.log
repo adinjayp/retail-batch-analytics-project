@@ -1,0 +1,43 @@
+[2026-03-07T05:34:07.622+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-03-07T05:34:07.649+0000] {taskinstance.py:2613} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: batch_pipeline.dbt_test_intermediate manual__2026-03-07T05:30:49.010055+00:00 [queued]>
+[2026-03-07T05:34:07.659+0000] {taskinstance.py:2613} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: batch_pipeline.dbt_test_intermediate manual__2026-03-07T05:30:49.010055+00:00 [queued]>
+[2026-03-07T05:34:07.659+0000] {taskinstance.py:2866} INFO - Starting attempt 1 of 2
+[2026-03-07T05:34:07.673+0000] {taskinstance.py:2889} INFO - Executing <Task(BashOperator): dbt_test_intermediate> on 2026-03-07 05:30:49.010055+00:00
+[2026-03-07T05:34:07.681+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'batch_pipeline', 'dbt_test_intermediate', 'manual__2026-03-07T05:30:49.010055+00:00', '--job-id', '17', '--raw', '--subdir', 'DAGS_FOLDER/batch_pipeline_dag.py', '--cfg-path', '/tmp/tmps25or4vu']
+[2026-03-07T05:34:07.684+0000] {standard_task_runner.py:105} INFO - Job 17: Subtask dbt_test_intermediate
+[2026-03-07T05:34:07.684+0000] {logging_mixin.py:190} WARNING - /home/airflow/.local/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py:70 DeprecationWarning: This process (pid=436) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-03-07T05:34:07.685+0000] {standard_task_runner.py:72} INFO - Started process 437 to run task
+[2026-03-07T05:34:07.757+0000] {task_command.py:467} INFO - Running <TaskInstance: batch_pipeline.dbt_test_intermediate manual__2026-03-07T05:30:49.010055+00:00 [running]> on host f3a4a744fe76
+[2026-03-07T05:34:07.884+0000] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='batch_pipeline' AIRFLOW_CTX_TASK_ID='dbt_test_intermediate' AIRFLOW_CTX_EXECUTION_DATE='2026-03-07T05:30:49.010055+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-03-07T05:30:49.010055+00:00'
+[2026-03-07T05:34:07.885+0000] {taskinstance.py:731} INFO - ::endgroup::
+[2026-03-07T05:34:07.898+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-03-07T05:34:07.899+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /opt/dbt/batch_pipeline && dbt test --select intermediate --profiles-dir /opt/dbt --log-path /tmp/dbt_logs']
+[2026-03-07T05:34:07.910+0000] {subprocess.py:99} INFO - Output:
+[2026-03-07T05:34:10.214+0000] {subprocess.py:106} INFO - [0m05:34:10  Running with dbt=1.11.7
+[2026-03-07T05:34:10.470+0000] {subprocess.py:106} INFO - [0m05:34:10  Registered adapter: postgres=1.10.0
+[2026-03-07T05:34:10.912+0000] {subprocess.py:106} INFO - [0m05:34:10  Found 9 models, 34 data tests, 5 sources, 857 macros
+[2026-03-07T05:34:10.914+0000] {subprocess.py:106} INFO - [0m05:34:10
+[2026-03-07T05:34:10.915+0000] {subprocess.py:106} INFO - [0m05:34:10  Concurrency: 4 threads (target='dev')
+[2026-03-07T05:34:10.915+0000] {subprocess.py:106} INFO - [0m05:34:10
+[2026-03-07T05:34:11.027+0000] {subprocess.py:106} INFO - [0m05:34:11  1 of 5 START test not_null_int_orders_enriched_customer_id ..................... [RUN]
+[2026-03-07T05:34:11.040+0000] {subprocess.py:106} INFO - [0m05:34:11  2 of 5 START test not_null_int_orders_enriched_order_id ........................ [RUN]
+[2026-03-07T05:34:11.049+0000] {subprocess.py:106} INFO - [0m05:34:11  3 of 5 START test not_null_int_product_performance_product_id .................. [RUN]
+[2026-03-07T05:34:11.054+0000] {subprocess.py:106} INFO - [0m05:34:11  4 of 5 START test unique_int_orders_enriched_order_id .......................... [RUN]
+[2026-03-07T05:34:11.176+0000] {subprocess.py:106} INFO - [0m05:34:11  1 of 5 PASS not_null_int_orders_enriched_customer_id ........................... [[32mPASS[0m in 0.15s]
+[2026-03-07T05:34:11.192+0000] {subprocess.py:106} INFO - [0m05:34:11  5 of 5 START test unique_int_product_performance_product_id .................... [RUN]
+[2026-03-07T05:34:11.194+0000] {subprocess.py:106} INFO - [0m05:34:11  2 of 5 PASS not_null_int_orders_enriched_order_id .............................. [[32mPASS[0m in 0.15s]
+[2026-03-07T05:34:11.196+0000] {subprocess.py:106} INFO - [0m05:34:11  3 of 5 PASS not_null_int_product_performance_product_id ........................ [[32mPASS[0m in 0.14s]
+[2026-03-07T05:34:11.200+0000] {subprocess.py:106} INFO - [0m05:34:11  4 of 5 PASS unique_int_orders_enriched_order_id ................................ [[32mPASS[0m in 0.14s]
+[2026-03-07T05:34:11.231+0000] {subprocess.py:106} INFO - [0m05:34:11  5 of 5 PASS unique_int_product_performance_product_id .......................... [[32mPASS[0m in 0.03s]
+[2026-03-07T05:34:11.252+0000] {subprocess.py:106} INFO - [0m05:34:11
+[2026-03-07T05:34:11.252+0000] {subprocess.py:106} INFO - [0m05:34:11  Finished running 5 data tests in 0 hours 0 minutes and 0.34 seconds (0.34s).
+[2026-03-07T05:34:11.305+0000] {subprocess.py:106} INFO - [0m05:34:11
+[2026-03-07T05:34:11.306+0000] {subprocess.py:106} INFO - [0m05:34:11  [32mCompleted successfully[0m
+[2026-03-07T05:34:11.306+0000] {subprocess.py:106} INFO - [0m05:34:11
+[2026-03-07T05:34:11.307+0000] {subprocess.py:106} INFO - [0m05:34:11  Done. PASS=5 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=5
+[2026-03-07T05:34:11.714+0000] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-03-07T05:34:11.760+0000] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-03-07T05:34:11.760+0000] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=batch_pipeline, task_id=dbt_test_intermediate, run_id=manual__2026-03-07T05:30:49.010055+00:00, execution_date=20260307T053049, start_date=20260307T053407, end_date=20260307T053411
+[2026-03-07T05:34:11.796+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-03-07T05:34:11.830+0000] {taskinstance.py:3895} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-03-07T05:34:11.856+0000] {local_task_job_runner.py:245} INFO - ::endgroup::
