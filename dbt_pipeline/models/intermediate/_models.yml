@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: int_orders_enriched
+    description: "Enriched orders with customer context and item aggregates (Silver)"
+    columns:
+      - name: order_id
+        tests: [unique, not_null]
+      - name: customer_id
+        tests: [not_null]
+
+  - name: int_product_performance
+    description: "Product-level sales metrics (Silver)"
+    columns:
+      - name: product_id
+        tests: [unique, not_null]
+      - name: total_revenue
+        description: "Must be non-negative for non-cancelled orders"

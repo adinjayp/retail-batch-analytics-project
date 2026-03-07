@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: dim_customers
+    description: "Customer dimension with lifetime metrics and segmentation (Gold)"
+    columns:
+      - name: customer_id
+        tests: [unique, not_null]
+      - name: customer_segment
+        tests:
+          - accepted_values:
+              values: ['prospect', 'new_buyer', 'active', 'loyal', 'vip', 'unknown']
+
+  - name: dim_products
+    description: "Product dimension with sales tiers (Gold)"
+    columns:
+      - name: product_id
+        tests: [unique, not_null]

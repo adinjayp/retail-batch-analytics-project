@@ -1,0 +1,10 @@
+version: 2
+
+models:
+  - name: fct_daily_revenue
+    description: "Daily revenue by product category and country (Gold)"
+    columns:
+      - name: revenue_date
+        tests: [not_null]
+      - name: gross_revenue
+        description: "Must be non-negative"
