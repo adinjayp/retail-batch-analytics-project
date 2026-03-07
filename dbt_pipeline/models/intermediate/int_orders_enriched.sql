@@ -1,6 +1,3 @@
--- Silver: Joins orders + customers + line item aggregates
--- One enriched row per order with full customer context
-
 with orders as (
     select * from {{ ref('stg_orders') }}
 ),
@@ -42,12 +39,6 @@ enriched as (
         c.is_valid_email,
         c.customer_created_at,
 
-        case
-            when o.order_date is not null and c.customer_created_at is not null
-            then o.order_date - c.customer_created_at::date
-            else null
-        end                             as customer_tenure_days,
-
         coalesce(oi.total_line_items, 0)    as total_line_items,
         coalesce(oi.total_quantity, 0)      as total_quantity,
         coalesce(oi.distinct_products, 0)   as distinct_products,
@@ -60,8 +51,6 @@ enriched as (
         end                             as has_total_mismatch,
 
         o._has_quality_issue,
-        o._file_name                    as source_file,
-        o._load_id                      as source_load_id,
         current_timestamp               as _loaded_at
 
     from orders o

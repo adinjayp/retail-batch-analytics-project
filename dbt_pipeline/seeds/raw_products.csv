@@ -1,0 +1,16 @@
+product_id,product_name,category,sub_category,price,cost,is_active,created_at
+PROD-0001,Laptop,electronics,electronics_general,308.34,181.01,true,2024-01-01T00:00:00
+PROD-0002,Phone,electronics,electronics_general,348.44,223.41,false,2024-01-01T00:00:00
+PROD-0003,Tablet,electronics,electronics_general,136.79,90.73,true,2024-01-01T00:00:00
+PROD-0004,Headphones,electronics,electronics_general,59.76,28.05,true,2024-01-01T00:00:00
+PROD-0005,Monitor,electronics,electronics_general,36.38,15.77,true,2024-01-01T00:00:00
+PROD-0006,T-Shirt,clothing,clothing_general,324.0,131.15,false,2024-01-01T00:00:00
+PROD-0007,Jeans,clothing,clothing_general,282.57,133.11,true,2024-01-01T00:00:00
+PROD-0008,Jacket,clothing,clothing_general,69.26,46.96,true,2024-01-01T00:00:00
+PROD-0009,Sneakers,clothing,clothing_general,279.61,177.23,true,2024-01-01T00:00:00
+PROD-0010,Hat,clothing,clothing_general,223.45,70.77,true,2024-01-01T00:00:00
+PROD-0011,Lamp,home,home_general,451.01,278.93,true,2024-01-01T00:00:00
+PROD-0012,Pillow,home,home_general,450.98,173.19,true,2024-01-01T00:00:00
+PROD-0013,Blanket,home,home_general,338.46,149.42,false,2024-01-01T00:00:00
+PROD-0014,Mug,home,home_general,487.31,292.28,true,2024-01-01T00:00:00
+PROD-0015,Vase,home,home_general,434.33,299.9,true,2024-01-01T00:00:00

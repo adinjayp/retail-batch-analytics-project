@@ -1,5 +1,3 @@
--- Silver: Product-level sales metrics aggregated from order items
-
 with order_items as (
     select
         oi.*,
@@ -35,11 +33,6 @@ product_metrics as (
 
         min(oi.order_date)              as first_sold_date,
         max(oi.order_date)              as last_sold_date,
-
-        sum(case when oi.order_date >= current_date - interval '30 days'
-            then oi.quantity else 0 end)     as units_last_30d,
-        sum(case when oi.order_date >= current_date - interval '30 days'
-            then oi.line_total else 0 end)   as revenue_last_30d,
 
         current_timestamp               as _loaded_at
 

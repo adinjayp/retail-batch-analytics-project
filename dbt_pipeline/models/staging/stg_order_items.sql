@@ -1,32 +1,25 @@
--- Cleans raw order items: casts types, calculates line total with discount
-
 with source as (
-    select * from {{ source('raw', 'order_items') }}
+    select * from {{ ref('raw_order_items') }}
 ),
 
 cleaned as (
     select
-        trim(order_item_id)                                 as order_item_id,
-        trim(order_id)                                      as order_id,
-        trim(product_id)                                    as product_id,
-
-        cast(nullif(trim(quantity), '') as integer)          as quantity,
-        cast(nullif(trim(unit_price), '') as numeric(10,2)) as unit_price,
-        cast(nullif(trim(discount_pct), '') as numeric(5,2)) as discount_pct,
+        trim(order_item_id)                     as order_item_id,
+        trim(order_id)                          as order_id,
+        trim(product_id)                        as product_id,
+        cast(quantity as int)                   as quantity,
+        cast(unit_price as decimal(10,2))       as unit_price,
+        cast(discount_pct as decimal(5,2))      as discount_pct,
 
         round(
-            cast(nullif(trim(quantity), '') as numeric)
-            * cast(nullif(trim(unit_price), '') as numeric)
-            * (1 - coalesce(cast(nullif(trim(discount_pct), '') as numeric), 0) / 100),
+            cast(quantity as decimal)
+            * cast(unit_price as decimal)
+            * (1 - coalesce(cast(discount_pct as decimal), 0) / 100),
             2
-        ) as line_total,
-
-        _file_name,
-        _load_id,
-        _loaded_at
+        ) as line_total
 
     from source
-    where trim(order_item_id) is not null and trim(order_item_id) != ''
+    where order_item_id is not null
 )
 
 select * from cleaned

@@ -12,8 +12,7 @@ order_metrics as (
         sum(case when not is_cancelled then order_total else 0 end) as lifetime_revenue,
         min(order_date)                                     as first_order_date,
         max(order_date)                                     as last_order_date,
-        avg(case when not is_cancelled then order_total end) as avg_order_value,
-        current_date - max(order_date)                      as days_since_last_order
+        avg(case when not is_cancelled then order_total end) as avg_order_value
     from {{ ref('int_orders_enriched') }}
     group by customer_id
 ),
@@ -35,7 +34,6 @@ final as (
         om.first_order_date,
         om.last_order_date,
         om.avg_order_value,
-        om.days_since_last_order,
 
         case
             when om.lifetime_orders is null then 'prospect'
@@ -45,14 +43,6 @@ final as (
             when om.completed_orders > 15 then 'vip'
             else 'unknown'
         end as customer_segment,
-
-        case
-            when om.days_since_last_order is null then 'no_orders'
-            when om.days_since_last_order <= 30 then 'active'
-            when om.days_since_last_order <= 90 then 'cooling'
-            when om.days_since_last_order <= 180 then 'at_risk'
-            else 'churned'
-        end as recency_segment,
 
         case
             when coalesce(om.lifetime_revenue, 0) = 0 then 'no_revenue'

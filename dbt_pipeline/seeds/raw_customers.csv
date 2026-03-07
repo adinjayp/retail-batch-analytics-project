@@ -1,0 +1,61 @@
+customer_id,first_name,last_name,email,phone,city,state,country,created_at,updated_at
+CUST-0001,Bob,Smith,customer1@example.com,+1-555-5506,Houston,TX,US,2024-03-12T00:00:00,2025-12-06T00:00:00
+CUST-0002,Bob,Wilson,customer2@example.com,+1-555-2424,Miami,NY,US,2024-01-16T00:00:00,2025-06-24T00:00:00
+CUST-0003,Diana,Brown,customer3@example.com,+1-555-9279,New York,TX,US,2025-01-01T00:00:00,2025-11-14T00:00:00
+CUST-0004,Ivy,Miller,customer4@example.com,+1-555-4611,Boston,WA,US,2024-01-04T00:00:00,2025-12-12T00:00:00
+CUST-0005,Charlie,Miller,customer5@example.com,+1-555-6574,Seattle,IL,US,2024-04-20T00:00:00,2025-12-13T00:00:00
+CUST-0006,Frank,Johnson,customer6@example.com,+1-555-2519,Miami,CA,US,2024-07-02T00:00:00,2025-08-28T00:00:00
+CUST-0007,Jack,Jones,customer7@example.com,+1-555-1711,Boston,CA,US,2024-07-12T00:00:00,2025-06-21T00:00:00
+CUST-0008,Ivy,Jones,customer8@example.com,+1-555-6925,Houston,CA,US,2024-01-24T00:00:00,2025-11-17T00:00:00
+CUST-0009,Diana,Jones,customer9@example.com,+1-555-2307,Houston,CA,US,2024-07-13T00:00:00,2025-08-11T00:00:00
+CUST-0010,Hank,Garcia,customer10@example.com,+1-555-3664,Denver,CO,US,2024-04-17T00:00:00,2025-11-19T00:00:00
+CUST-0011,Eve,Johnson,customer11@example.com,+1-555-3803,Houston,IL,US,2024-08-24T00:00:00,2025-09-06T00:00:00
+CUST-0012,Eve,Wilson,customer12@example.com,+1-555-4598,Denver,NY,US,2024-04-27T00:00:00,2025-06-09T00:00:00
+CUST-0013,Frank,Miller,customer13@example.com,+1-555-5386,Los Angeles,TX,US,2024-10-17T00:00:00,2025-12-01T00:00:00
+CUST-0014,Frank,Brown,customer14@example.com,+1-555-9179,Miami,MA,US,2024-03-14T00:00:00,2025-08-07T00:00:00
+CUST-0015,Charlie,Brown,customer15@example.com,+1-555-9830,Seattle,FL,US,2024-10-25T00:00:00,2025-09-11T00:00:00
+CUST-0016,Frank,Brown,customer16@example.com,+1-555-3266,Boston,CA,US,2025-01-21T00:00:00,2025-06-13T00:00:00
+CUST-0017,Bob,Williams,customer17@example.com,+1-555-3621,Miami,CA,US,2024-07-16T00:00:00,2025-09-06T00:00:00
+CUST-0018,Jack,Davis,customer18@example.com,+1-555-9669,Seattle,NY,US,2024-12-14T00:00:00,2025-12-02T00:00:00
+CUST-0019,Bob,Wilson,customer19@example.com,+1-555-5371,Denver,CA,US,2024-05-30T00:00:00,2025-09-20T00:00:00
+CUST-0020,Charlie,Davis,customer20@example.com,+1-555-1053,Seattle,IL,US,2024-09-16T00:00:00,2025-06-28T00:00:00
+CUST-0021,Eve,Wilson,customer21@example.com,+1-555-4258,Chicago,CO,US,2025-01-25T00:00:00,2025-07-12T00:00:00
+CUST-0022,Ivy,Wilson,customer22@example.com,+1-555-1009,Denver,MA,US,2024-01-10T00:00:00,2025-06-29T00:00:00
+CUST-0023,Frank,Jones,customer23@example.com,+1-555-4923,New York,TX,US,2024-10-17T00:00:00,2025-06-21T00:00:00
+CUST-0024,Bob,Davis,customer24@example.com,+1-555-2133,Chicago,IL,US,2024-12-03T00:00:00,2025-09-30T00:00:00
+CUST-0025,Ivy,Williams,customer25@example.com,+1-555-5342,Miami,TX,US,2024-10-03T00:00:00,2025-12-11T00:00:00
+CUST-0026,Diana,Jones,customer26@example.com,+1-555-7537,Denver,MA,US,2024-09-21T00:00:00,2025-09-24T00:00:00
+CUST-0027,Bob,Brown,customer27@example.com,+1-555-4681,Los Angeles,CO,US,2024-01-11T00:00:00,2025-10-29T00:00:00
+CUST-0028,Ivy,Brown,customer28@example.com,+1-555-4608,New York,CA,US,2024-12-28T00:00:00,2025-11-09T00:00:00
+CUST-0029,Alice,Brown,customer29@example.com,+1-555-2104,New York,CO,US,2024-02-06T00:00:00,2025-10-10T00:00:00
+CUST-0030,Diana,Jones,customer30@example.com,+1-555-8953,Houston,IL,US,2025-01-05T00:00:00,2025-10-25T00:00:00
+CUST-0031,Jack,Davis,customer31@example.com,+1-555-4981,Boston,FL,US,2024-04-07T00:00:00,2025-06-25T00:00:00
+CUST-0032,Bob,Miller,customer32@example.com,+1-555-6804,Miami,FL,US,2024-08-27T00:00:00,2025-12-04T00:00:00
+CUST-0033,Alice,Johnson,customer33@example.com,+1-555-1993,Miami,CO,US,2024-02-25T00:00:00,2025-08-03T00:00:00
+CUST-0034,Diana,Brown,customer34@example.com,+1-555-9786,Boston,IL,US,2024-08-04T00:00:00,2025-07-17T00:00:00
+CUST-0035,Eve,Davis,customer35@example.com,+1-555-5092,Los Angeles,MA,US,2024-10-08T00:00:00,2025-06-26T00:00:00
+CUST-0036,Alice,Wilson,customer36@example.com,+1-555-1241,Los Angeles,TX,US,2024-03-26T00:00:00,2025-09-13T00:00:00
+CUST-0037,Hank,Davis,customer37@example.com,+1-555-4502,Miami,NY,US,2024-03-25T00:00:00,2025-09-06T00:00:00
+CUST-0038,Alice,Miller,customer38@example.com,+1-555-5345,Boston,WA,US,2024-08-04T00:00:00,2025-11-26T00:00:00
+CUST-0039,Ivy,Davis,customer39@example.com,+1-555-3536,Houston,WA,US,2024-04-21T00:00:00,2025-06-15T00:00:00
+CUST-0040,Jack,Wilson,customer40@example.com,+1-555-1998,Denver,NY,US,2024-01-26T00:00:00,2025-10-28T00:00:00
+CUST-0041,Hank,Wilson,customer41@example.com,+1-555-9701,Chicago,NY,US,2024-09-17T00:00:00,2025-06-21T00:00:00
+CUST-0042,Charlie,Johnson,customer42@example.com,+1-555-2113,Houston,FL,US,2024-03-02T00:00:00,2025-10-24T00:00:00
+CUST-0043,Diana,Moore,customer43@example.com,+1-555-1651,Los Angeles,FL,US,2024-12-02T00:00:00,2025-10-28T00:00:00
+CUST-0044,Jack,Wilson,customer44@example.com,+1-555-6183,Seattle,TX,US,2024-12-08T00:00:00,2025-12-01T00:00:00
+CUST-0045,Frank,Brown,customer45@example.com,+1-555-5351,Miami,IL,US,2024-12-09T00:00:00,2025-11-13T00:00:00
+CUST-0046,Eve,Davis,customer46@example.com,+1-555-6180,Los Angeles,NY,US,2024-08-22T00:00:00,2025-11-07T00:00:00
+CUST-0047,Jack,Johnson,customer47@example.com,+1-555-2200,Houston,WA,US,2024-03-08T00:00:00,2025-08-29T00:00:00
+CUST-0048,Bob,Brown,customer48@example.com,+1-555-7054,Seattle,IL,US,2024-08-12T00:00:00,2025-10-18T00:00:00
+CUST-0049,Eve,Moore,customer49@example.com,+1-555-9666,New York,WA,US,2024-12-05T00:00:00,2025-06-27T00:00:00
+CUST-0050,Charlie,Jones,customer50@example.com,+1-555-2891,Los Angeles,IL,US,2024-05-19T00:00:00,2025-08-12T00:00:00
+CUST-0051,Leo,Chen,new_cust51@example.com,+1-555-4232,Austin,TX,US,2026-03-07T11:54:24.794827,2026-03-07T11:54:24.794839
+CUST-0052,Zara,Chen,new_cust52@example.com,+1-555-8802,Nashville,TN,US,2026-03-07T11:54:24.794850,2026-03-07T11:54:24.794852
+CUST-0053,Zara,Park,new_cust53@example.com,+1-555-9202,Austin,OR,US,2026-03-07T11:54:24.794860,2026-03-07T11:54:24.794862
+CUST-0054,Zara,Chen,new_cust54@example.com,+1-555-3829,Austin,TN,US,2026-03-07T11:54:24.794869,2026-03-07T11:54:24.794870
+CUST-0055,Leo,Park,new_cust55@example.com,+1-555-6431,Portland,TX,US,2026-03-07T11:54:24.794877,2026-03-07T11:54:24.794878
+CUST-0056,Zara,Ali,new_cust56@example.com,+1-555-5265,Nashville,OR,US,2026-03-07T11:54:24.794885,2026-03-07T11:54:24.794887
+CUST-0057,Zara,Park,new_cust57@example.com,+1-555-4140,Austin,TX,US,2026-03-07T11:54:24.794893,2026-03-07T11:54:24.794895
+CUST-0058,Zara,Ali,new_cust58@example.com,+1-555-8170,Nashville,TN,US,2026-03-07T11:54:24.794901,2026-03-07T11:54:24.794902
+CUST-0059,Maya,Park,new_cust59@example.com,+1-555-2635,Nashville,TN,US,2026-03-07T11:54:24.794908,2026-03-07T11:54:24.794910
+CUST-0060,Zara,Ali,new_cust60@example.com,+1-555-6388,Austin,TX,US,2026-03-07T11:54:24.794916,2026-03-07T11:54:24.794918

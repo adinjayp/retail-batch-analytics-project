@@ -1,5 +1,3 @@
--- Gold: Daily revenue fact table by product category and country
-
 with orders as (
     select * from {{ ref('int_orders_enriched') }}
     where not is_cancelled and not _has_quality_issue

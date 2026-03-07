@@ -27,8 +27,6 @@ final as (
         perf.avg_selling_price,
         perf.first_sold_date,
         perf.last_sold_date,
-        coalesce(perf.units_last_30d, 0)        as units_last_30d,
-        coalesce(perf.revenue_last_30d, 0)      as revenue_last_30d,
 
         case
             when coalesce(perf.total_revenue, 0) = 0 then 'no_sales'
