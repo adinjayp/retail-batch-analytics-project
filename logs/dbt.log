@@ -1,0 +1,30 @@
+[0m19:55:02.289436 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x705e84527e00>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x705e86e49df0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x705e842acc20>]}
+
+
+============================== 19:55:02.294661 | 15a35972-138b-4702-81d8-d7a12873aa65 ==============================
+[0m19:55:02.294661 [info ] [MainThread]: Running with dbt=1.11.7
+[0m19:55:02.295456 [debug] [MainThread]: running dbt with arguments {'log_path': 'logs', 'quiet': 'False', 'no_print': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'use_colors': 'True', 'log_cache_events': 'False', 'static_parser': 'True', 'indirect_selection': 'eager', 'debug': 'False', 'send_anonymous_usage_stats': 'True', 'write_json': 'True', 'log_format': 'default', 'invocation_command': 'dbt init dbt_pipeline', 'cache_selected_only': 'False', 'warn_error': 'None', 'profiles_dir': '/home/adinjay/.dbt', 'printer_width': '80', 'use_experimental_parser': 'False', 'target_path': 'None', 'introspect': 'True', 'empty': 'None', 'partial_parse': 'True', 'version_check': 'True', 'fail_fast': 'False'}
+[0m19:55:02.310539 [debug] [MainThread]: Starter project path: /home/adinjay/batch-pipeline/.venv/lib/python3.12/site-packages/dbt/include/starter_project
+[0m19:55:02.322765 [info ] [MainThread]: 
+Your new dbt project "dbt_pipeline" was created!
+
+For more information on how to configure the profiles.yml file,
+please consult the dbt documentation here:
+
+  https://docs.getdbt.com/docs/configure-your-profile
+
+One more thing:
+
+Need help? Don't hesitate to reach out to us via GitHub issues or on Slack:
+
+  https://community.getdbt.com/
+
+Happy modeling!
+
+[0m19:55:02.324751 [info ] [MainThread]: Setting up your profile.
+[0m19:58:11.478458 [info ] [MainThread]: Profile dbt_pipeline written to /home/adinjay/.dbt/profiles.yml using target's profile_template.yml and your supplied values. Run 'dbt debug' to validate the connection.
+[0m19:58:11.481360 [debug] [MainThread]: Resource report: {"command_name": "init", "command_success": true, "command_wall_clock_time": 189.31256, "process_in_blocks": "24", "process_kernel_time": 0.193338, "process_mem_max_rss": "103684", "process_out_blocks": "80", "process_user_time": 2.332143}
+[0m19:58:11.483049 [debug] [MainThread]: Command `dbt init` succeeded at 19:58:11.482597 after 189.31 seconds
+[0m19:58:11.484617 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x705e84233b60>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x705e843192e0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x705e84c2ff80>]}
+[0m19:58:11.485835 [debug] [MainThread]: Flushing usage events
+[0m19:58:11.937080 [debug] [MainThread]: An error was encountered while trying to flush usage events
