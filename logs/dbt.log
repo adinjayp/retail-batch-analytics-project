@@ -28,3 +28,19 @@ Happy modeling!
 [0m19:58:11.484617 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x705e84233b60>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x705e843192e0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x705e84c2ff80>]}
 [0m19:58:11.485835 [debug] [MainThread]: Flushing usage events
 [0m19:58:11.937080 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m20:32:26.799146 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f7e698a5f40>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f7e69b5b1a0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f7e69766e40>]}
+
+
+============================== 20:32:26.807158 | 3ea4855a-2dab-4cb1-9349-b4487aecbc6e ==============================
+[0m20:32:26.807158 [info ] [MainThread]: Running with dbt=1.11.7
+[0m20:32:26.808173 [debug] [MainThread]: running dbt with arguments {'send_anonymous_usage_stats': 'True', 'static_parser': 'True', 'printer_width': '80', 'use_colors': 'True', 'write_json': 'True', 'fail_fast': 'False', 'profiles_dir': '/home/adinjay/.dbt', 'debug': 'False', 'no_print': 'None', 'log_cache_events': 'False', 'quiet': 'False', 'log_path': 'logs', 'version_check': 'True', 'cache_selected_only': 'False', 'invocation_command': 'dbt docs generate', 'indirect_selection': 'eager', 'introspect': 'True', 'target_path': 'None', 'partial_parse': 'True', 'log_format': 'default', 'use_experimental_parser': 'False', 'empty': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'warn_error': 'None'}
+[0m20:32:26.809036 [error] [MainThread]: Encountered an error:
+Runtime Error
+  No dbt_project.yml found at expected path /home/adinjay/batch-pipeline/dbt_project.yml
+  Verify that each entry within packages.yml (and their transitive dependencies) contains a file named dbt_project.yml
+  
+[0m20:32:26.810556 [debug] [MainThread]: Resource report: {"command_name": "generate", "command_success": false, "command_wall_clock_time": 0.10314311, "process_in_blocks": "0", "process_kernel_time": 0.199668, "process_mem_max_rss": "98820", "process_out_blocks": "16", "process_user_time": 1.812994}
+[0m20:32:26.811449 [debug] [MainThread]: Command `dbt docs generate` failed at 20:32:26.811261 after 0.10 seconds
+[0m20:32:26.812319 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f7e6bb3da90>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f7e69677740>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f7e698a5f40>]}
+[0m20:32:26.812950 [debug] [MainThread]: Flushing usage events
+[0m20:32:27.223967 [debug] [MainThread]: An error was encountered while trying to flush usage events

@@ -1,0 +1,54 @@
+[2026-03-07T05:32:37.109+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-03-07T05:32:37.138+0000] {taskinstance.py:2613} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: batch_pipeline.dbt_run_staging scheduled__2026-03-06T18:00:00+00:00 [queued]>
+[2026-03-07T05:32:37.146+0000] {taskinstance.py:2613} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: batch_pipeline.dbt_run_staging scheduled__2026-03-06T18:00:00+00:00 [queued]>
+[2026-03-07T05:32:37.146+0000] {taskinstance.py:2866} INFO - Starting attempt 1 of 2
+[2026-03-07T05:32:37.167+0000] {taskinstance.py:2889} INFO - Executing <Task(BashOperator): dbt_run_staging> on 2026-03-06 18:00:00+00:00
+[2026-03-07T05:32:37.178+0000] {logging_mixin.py:190} WARNING - /home/airflow/.local/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py:70 DeprecationWarning: This process (pid=239) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-03-07T05:32:37.175+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'batch_pipeline', 'dbt_run_staging', 'scheduled__2026-03-06T18:00:00+00:00', '--job-id', '5', '--raw', '--subdir', 'DAGS_FOLDER/batch_pipeline_dag.py', '--cfg-path', '/tmp/tmpptres0b5']
+[2026-03-07T05:32:37.179+0000] {standard_task_runner.py:105} INFO - Job 5: Subtask dbt_run_staging
+[2026-03-07T05:32:37.179+0000] {standard_task_runner.py:72} INFO - Started process 240 to run task
+[2026-03-07T05:32:37.279+0000] {task_command.py:467} INFO - Running <TaskInstance: batch_pipeline.dbt_run_staging scheduled__2026-03-06T18:00:00+00:00 [running]> on host f3a4a744fe76
+[2026-03-07T05:32:37.438+0000] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='batch_pipeline' AIRFLOW_CTX_TASK_ID='dbt_run_staging' AIRFLOW_CTX_EXECUTION_DATE='2026-03-06T18:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-03-06T18:00:00+00:00'
+[2026-03-07T05:32:37.439+0000] {taskinstance.py:731} INFO - ::endgroup::
+[2026-03-07T05:32:37.457+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-03-07T05:32:37.459+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /opt/dbt/batch_pipeline && dbt run --select staging --profiles-dir /opt/dbt']
+[2026-03-07T05:32:37.474+0000] {subprocess.py:99} INFO - Output:
+[2026-03-07T05:32:40.324+0000] {subprocess.py:106} INFO - [0m05:32:40  Running with dbt=1.11.7
+[2026-03-07T05:32:40.697+0000] {subprocess.py:106} INFO - [0m05:32:40  Registered adapter: postgres=1.10.0
+[2026-03-07T05:32:40.960+0000] {subprocess.py:106} INFO - [0m05:32:40  Unable to do partial parsing because profile has changed
+[2026-03-07T05:32:43.024+0000] {subprocess.py:106} INFO - [0m05:32:43  [[33mWARNING[0m][MissingArgumentsPropertyInGenericTestDeprecation]: Deprecated
+[2026-03-07T05:32:43.024+0000] {subprocess.py:106} INFO - functionality
+[2026-03-07T05:32:43.025+0000] {subprocess.py:106} INFO - Found top-level arguments to test `accepted_values` defined on 'stg_orders' in
+[2026-03-07T05:32:43.025+0000] {subprocess.py:106} INFO - package 'batch_pipeline' (models/staging/_models.yml). Arguments to generic
+[2026-03-07T05:32:43.025+0000] {subprocess.py:106} INFO - tests should be nested under the `arguments` property.
+[2026-03-07T05:32:43.704+0000] {subprocess.py:106} INFO - [0m05:32:43  Found 9 models, 34 data tests, 5 sources, 857 macros
+[2026-03-07T05:32:43.710+0000] {subprocess.py:106} INFO - [0m05:32:43
+[2026-03-07T05:32:43.711+0000] {subprocess.py:106} INFO - [0m05:32:43  Concurrency: 4 threads (target='dev')
+[2026-03-07T05:32:43.711+0000] {subprocess.py:106} INFO - [0m05:32:43
+[2026-03-07T05:32:44.236+0000] {subprocess.py:106} INFO - [0m05:32:44  1 of 4 START sql view model staging.stg_customers .............................. [RUN]
+[2026-03-07T05:32:44.240+0000] {subprocess.py:106} INFO - [0m05:32:44  2 of 4 START sql view model staging.stg_order_items ............................ [RUN]
+[2026-03-07T05:32:44.241+0000] {subprocess.py:106} INFO - [0m05:32:44  3 of 4 START sql view model staging.stg_orders ................................. [RUN]
+[2026-03-07T05:32:44.243+0000] {subprocess.py:106} INFO - [0m05:32:44  4 of 4 START sql view model staging.stg_products ............................... [RUN]
+[2026-03-07T05:32:44.593+0000] {subprocess.py:106} INFO - [0m05:32:44  1 of 4 OK created sql view model staging.stg_customers ......................... [[32mCREATE VIEW[0m in 0.34s]
+[2026-03-07T05:32:44.595+0000] {subprocess.py:106} INFO - [0m05:32:44  2 of 4 OK created sql view model staging.stg_order_items ....................... [[32mCREATE VIEW[0m in 0.35s]
+[2026-03-07T05:32:44.599+0000] {subprocess.py:106} INFO - [0m05:32:44  4 of 4 OK created sql view model staging.stg_products .......................... [[32mCREATE VIEW[0m in 0.34s]
+[2026-03-07T05:32:44.601+0000] {subprocess.py:106} INFO - [0m05:32:44  3 of 4 OK created sql view model staging.stg_orders ............................ [[32mCREATE VIEW[0m in 0.35s]
+[2026-03-07T05:32:44.634+0000] {subprocess.py:106} INFO - [0m05:32:44
+[2026-03-07T05:32:44.635+0000] {subprocess.py:106} INFO - [0m05:32:44  Finished running 4 view models in 0 hours 0 minutes and 0.92 seconds (0.92s).
+[2026-03-07T05:32:44.759+0000] {subprocess.py:106} INFO - [0m05:32:44
+[2026-03-07T05:32:44.760+0000] {subprocess.py:106} INFO - [0m05:32:44  [32mCompleted successfully[0m
+[2026-03-07T05:32:44.762+0000] {subprocess.py:106} INFO - [0m05:32:44
+[2026-03-07T05:32:44.763+0000] {subprocess.py:106} INFO - [0m05:32:44  Done. PASS=4 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=4
+[2026-03-07T05:32:44.764+0000] {subprocess.py:106} INFO - [0m05:32:44  [[33mWARNING[0m][DeprecationsSummary]: Deprecated functionality
+[2026-03-07T05:32:44.764+0000] {subprocess.py:106} INFO - Summary of encountered deprecations:
+[2026-03-07T05:32:44.764+0000] {subprocess.py:106} INFO - - MissingArgumentsPropertyInGenericTestDeprecation: 2 occurrences
+[2026-03-07T05:32:44.764+0000] {subprocess.py:106} INFO - To see all deprecation instances instead of just the first occurrence of each,
+[2026-03-07T05:32:44.765+0000] {subprocess.py:106} INFO - run command again with the `--show-all-deprecations` flag. You may also need to
+[2026-03-07T05:32:44.765+0000] {subprocess.py:106} INFO - run with `--no-partial-parse` as some deprecations are only encountered during
+[2026-03-07T05:32:44.765+0000] {subprocess.py:106} INFO - parsing.
+[2026-03-07T05:32:45.144+0000] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-03-07T05:32:45.190+0000] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-03-07T05:32:45.191+0000] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=batch_pipeline, task_id=dbt_run_staging, run_id=scheduled__2026-03-06T18:00:00+00:00, execution_date=20260306T180000, start_date=20260307T053237, end_date=20260307T053245
+[2026-03-07T05:32:45.234+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-03-07T05:32:45.267+0000] {taskinstance.py:3895} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-03-07T05:32:45.286+0000] {local_task_job_runner.py:245} INFO - ::endgroup::
