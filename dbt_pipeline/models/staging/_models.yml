@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: stg_orders
+    description: "Cleaned orders — types cast, status standardized, quality flags added"
+    columns:
+      - name: order_id
+        tests: [unique, not_null]
+      - name: customer_id
+        tests: [not_null]
+      - name: order_status
+        tests:
+          - accepted_values:
+              values: ['pending', 'processing', 'shipped', 'delivered', 'cancelled', 'refunded']
+
+  - name: stg_customers
+    description: "Cleaned customers — names standardized, email validated"
+    columns:
+      - name: customer_id
+        tests: [unique, not_null]
+      - name: email
+        tests: [unique, not_null]
+
+  - name: stg_products
+    description: "Cleaned product catalog — types cast, margin calculated"
+    columns:
+      - name: product_id
+        tests: [unique, not_null]
+
+  - name: stg_order_items
+    description: "Cleaned order line items — totals with discounts calculated"
+    columns:
+      - name: order_item_id
+        tests: [unique, not_null]
+      - name: order_id
+        tests: [not_null]
+      - name: product_id
+        tests: [not_null]
