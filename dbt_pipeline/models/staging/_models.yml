@@ -26,3 +26,6 @@ models:
     columns:
       - name: order_item_id
         tests: [unique, not_null]
+
+  - name: stg_schema_audit
+    description: "Tracks column-level schema of each raw source for drift detection"

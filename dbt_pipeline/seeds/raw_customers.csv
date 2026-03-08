@@ -1,5 +1,4 @@
 customer_id,first_name,last_name,email,phone,city,state,country,created_at,updated_at
-CUST-0001,Bob,Smith,customer1@example.com,+1-555-5506,Houston,TX,US,2024-03-12T00:00:00,2025-12-06T00:00:00
 CUST-0002,Bob,Wilson,customer2@example.com,+1-555-2424,Miami,NY,US,2024-01-16T00:00:00,2025-06-24T00:00:00
 CUST-0003,Diana,Brown,customer3@example.com,+1-555-9279,New York,TX,US,2025-01-01T00:00:00,2025-11-14T00:00:00
 CUST-0004,Ivy,Miller,customer4@example.com,+1-555-4611,Boston,WA,US,2024-01-04T00:00:00,2025-12-12T00:00:00
@@ -59,3 +58,4 @@ CUST-0057,Zara,Park,new_cust57@example.com,+1-555-4140,Austin,TX,US,2026-03-07T1
 CUST-0058,Zara,Ali,new_cust58@example.com,+1-555-8170,Nashville,TN,US,2026-03-07T11:54:24.794901,2026-03-07T11:54:24.794902
 CUST-0059,Maya,Park,new_cust59@example.com,+1-555-2635,Nashville,TN,US,2026-03-07T11:54:24.794908,2026-03-07T11:54:24.794910
 CUST-0060,Zara,Ali,new_cust60@example.com,+1-555-6388,Austin,TX,US,2026-03-07T11:54:24.794916,2026-03-07T11:54:24.794918
+CUST-0001,Bob,Smith,customer1@example.com,+1-555-5506,Portland,TX,US,2024-03-12T00:00:00,2026-03-08 01:26:07.908721+00

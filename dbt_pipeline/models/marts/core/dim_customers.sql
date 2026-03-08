@@ -1,8 +1,21 @@
--- Gold: Customer dimension with lifetime metrics and segmentation
+-- Gold: Customer dimension with lifetime metrics, segmentation, and SCD Type 2 history
 
-with customers as (
+with current_customers as (
     select * from {{ ref('stg_customers') }}
 ),
+
+-- SCD Type 2: get snapshot history if available
+{% if target.type == 'databricks' %}
+customer_history as (
+    select
+        customer_id,
+        count(*) as total_versions,
+        min(dbt_valid_from) as first_seen_at,
+        max(case when dbt_valid_to is null then 1 else 0 end) as is_current
+    from {{ ref('snp_customers') }}
+    group by customer_id
+),
+{% endif %}
 
 order_metrics as (
     select
@@ -35,6 +48,11 @@ final as (
         om.last_order_date,
         om.avg_order_value,
 
+        {% if target.type == 'databricks' %}
+        coalesce(ch.total_versions, 1)      as scd_total_versions,
+        ch.first_seen_at                    as scd_first_seen_at,
+        {% endif %}
+
         case
             when om.lifetime_orders is null then 'prospect'
             when om.completed_orders = 1 then 'new_buyer'
@@ -54,8 +72,11 @@ final as (
 
         current_timestamp as _loaded_at
 
-    from customers c
+    from current_customers c
     left join order_metrics om on c.customer_id = om.customer_id
+    {% if target.type == 'databricks' %}
+    left join customer_history ch on c.customer_id = ch.customer_id
+    {% endif %}
 )
 
 select * from final
