@@ -95,7 +95,7 @@ raw_order_items     ──▶  stg_order_items     ──┼─▶  int_product_
 
 ### 1. Clone and configure
 ```bash
-git clone https://github.com/YOUR_USERNAME/batch-pipeline.git
+git clone https://github.com/YOUR_USERNAME/retail-batch-analytics-project.git
 cd batch-pipeline
 cp .env.example .env
 # Edit .env with your Databricks credentials
