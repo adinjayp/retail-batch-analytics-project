@@ -4,9 +4,9 @@ Full automated pipeline:
   1. Check for data in PostgreSQL
   2. Export raw tables to seed CSVs
   3. dbt seed (load into Databricks)
-  4. dbt run staging -> silver -> gold (on Databricks)
-  5. dbt test
-  6. dbt docs generate
+  4. dbt run staging -> silver -> gold
+  5. dbt snapshot (SCD Type 2)
+  6. dbt test + docs
 """
 
 from datetime import datetime, timedelta
@@ -18,9 +18,6 @@ from airflow.utils.trigger_rule import TriggerRule
 
 DBT_DIR = "/opt/dbt/batch_pipeline"
 DBT_PROFILES = "/opt/dbt"
-
-def dbt_cmd(command):
-    return f"cd {DBT_DIR} && dbt {command} --profiles-dir {DBT_PROFILES} --log-path /tmp/dbt_logs"
 
 def dbt_databricks_cmd(command):
     return f"cd {DBT_DIR} && dbt {command} --profiles-dir {DBT_PROFILES} --target databricks --log-path /tmp/dbt_logs"
@@ -36,7 +33,7 @@ default_args = {
 with DAG(
     dag_id="batch_pipeline",
     default_args=default_args,
-    description="Full ELT: PostgreSQL raw -> export seeds -> Databricks staging -> silver -> gold",
+    description="Full ELT: PostgreSQL -> Databricks with SCD Type 2 snapshots",
     schedule_interval="0 */6 * * *",
     start_date=datetime(2026, 1, 1),
     catchup=False,
@@ -44,7 +41,6 @@ with DAG(
     tags=["batch", "dbt", "elt", "databricks"],
 ) as dag:
 
-    # ── Step 1: Check for data ──
     def _check_for_data(**context):
         from airflow.providers.postgres.hooks.postgres import PostgresHook
         hook = PostgresHook(postgres_conn_id="batch_postgres")
@@ -61,7 +57,6 @@ with DAG(
 
     no_data = EmptyOperator(task_id="no_data")
 
-    # ── Step 2: Export PostgreSQL raw → seed CSVs ──
     def _export_seeds():
         import sys
         sys.path.insert(0, "/opt/scripts")
@@ -73,19 +68,16 @@ with DAG(
         python_callable=_export_seeds,
     )
 
-    # ── Step 3: dbt seed (load CSVs into Databricks) ──
-    dbt_seed = BashOperator(
-        task_id="dbt_seed_databricks",
-        bash_command=dbt_databricks_cmd("seed --full-refresh"),
-    )
-
-    # ── Step 4: dbt deps ──
     dbt_deps = BashOperator(
         task_id="dbt_deps",
         bash_command=dbt_databricks_cmd("deps"),
     )
 
-    # ── Step 5: dbt run staging (Databricks) ──
+    dbt_seed = BashOperator(
+        task_id="dbt_seed",
+        bash_command=dbt_databricks_cmd("seed --full-refresh"),
+    )
+
     run_staging = BashOperator(
         task_id="dbt_run_staging",
         bash_command=dbt_databricks_cmd("run --select staging"),
@@ -96,7 +88,12 @@ with DAG(
         bash_command=dbt_databricks_cmd("test --select staging"),
     )
 
-    # ── Step 6: dbt run intermediate (Silver) ──
+    # Snapshots run after staging (needs clean data)
+    run_snapshots = BashOperator(
+        task_id="dbt_snapshot",
+        bash_command=dbt_databricks_cmd("snapshot"),
+    )
+
     run_intermediate = BashOperator(
         task_id="dbt_run_intermediate",
         bash_command=dbt_databricks_cmd("run --select intermediate"),
@@ -107,7 +104,6 @@ with DAG(
         bash_command=dbt_databricks_cmd("test --select intermediate"),
     )
 
-    # ── Step 7: dbt run marts (Gold) ──
     run_marts = BashOperator(
         task_id="dbt_run_marts",
         bash_command=dbt_databricks_cmd("run --select marts"),
@@ -118,7 +114,6 @@ with DAG(
         bash_command=dbt_databricks_cmd("test --select marts"),
     )
 
-    # ── Step 8: Generate docs ──
     generate_docs = BashOperator(
         task_id="dbt_generate_docs",
         bash_command=dbt_databricks_cmd("docs generate"),
@@ -129,11 +124,12 @@ with DAG(
         trigger_rule=TriggerRule.NONE_FAILED_MIN_ONE_SUCCESS,
     )
 
-    # ── Dependencies ──
+    # Dependencies
     check_data >> [export_seeds_task, no_data]
     export_seeds_task >> dbt_deps >> dbt_seed
     dbt_seed >> run_staging >> test_staging
+    test_staging >> run_snapshots
     test_staging >> run_intermediate >> test_intermediate
     test_intermediate >> run_marts >> test_marts
-    test_marts >> generate_docs >> pipeline_complete
+    [run_snapshots, test_marts] >> generate_docs >> pipeline_complete
     no_data >> pipeline_complete
