@@ -1,0 +1,25 @@
+[2026-03-08T01:09:03.541+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-03-08T01:09:03.593+0000] {taskinstance.py:2613} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: batch_pipeline.check_for_data manual__2026-03-08T01:09:01.512600+00:00 [queued]>
+[2026-03-08T01:09:03.607+0000] {taskinstance.py:2613} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: batch_pipeline.check_for_data manual__2026-03-08T01:09:01.512600+00:00 [queued]>
+[2026-03-08T01:09:03.608+0000] {taskinstance.py:2866} INFO - Starting attempt 1 of 2
+[2026-03-08T01:09:03.663+0000] {taskinstance.py:2889} INFO - Executing <Task(BranchPythonOperator): check_for_data> on 2026-03-08 01:09:01.512600+00:00
+[2026-03-08T01:09:03.699+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'batch_pipeline', 'check_for_data', 'manual__2026-03-08T01:09:01.512600+00:00', '--job-id', '54', '--raw', '--subdir', 'DAGS_FOLDER/batch_pipeline_dag.py', '--cfg-path', '/tmp/tmpqfl9lut6']
+[2026-03-08T01:09:03.716+0000] {standard_task_runner.py:105} INFO - Job 54: Subtask check_for_data
+[2026-03-08T01:09:03.715+0000] {logging_mixin.py:190} WARNING - /home/airflow/.local/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py:70 DeprecationWarning: This process (pid=187) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-03-08T01:09:03.724+0000] {standard_task_runner.py:72} INFO - Started process 188 to run task
+[2026-03-08T01:09:03.857+0000] {task_command.py:467} INFO - Running <TaskInstance: batch_pipeline.check_for_data manual__2026-03-08T01:09:01.512600+00:00 [running]> on host db3c720d6982
+[2026-03-08T01:09:04.077+0000] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='batch_pipeline' AIRFLOW_CTX_TASK_ID='check_for_data' AIRFLOW_CTX_EXECUTION_DATE='2026-03-08T01:09:01.512600+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-03-08T01:09:01.512600+00:00'
+[2026-03-08T01:09:04.079+0000] {taskinstance.py:731} INFO - ::endgroup::
+[2026-03-08T01:09:04.131+0000] {baseoperator.py:421} WARNING - BranchPythonOperator.execute cannot be called outside TaskInstance!
+[2026-03-08T01:09:04.278+0000] {base.py:84} INFO - Retrieving connection 'batch_postgres'
+[2026-03-08T01:09:04.294+0000] {sql.py:553} INFO - Running statement: SELECT COUNT(*) FROM raw.file_load_log WHERE status = 'loaded', parameters: None
+[2026-03-08T01:09:04.302+0000] {sql.py:562} INFO - Rows affected: 1
+[2026-03-08T01:09:04.304+0000] {python.py:240} INFO - Done. Returned value was: export_seeds
+[2026-03-08T01:09:04.304+0000] {branch.py:38} INFO - Branch into export_seeds
+[2026-03-08T01:09:04.305+0000] {skipmixin.py:230} INFO - Following branch ('export_seeds',)
+[2026-03-08T01:09:04.328+0000] {skipmixin.py:278} INFO - Skipping tasks [('no_data', -1)]
+[2026-03-08T01:09:04.399+0000] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-03-08T01:09:04.399+0000] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=batch_pipeline, task_id=check_for_data, run_id=manual__2026-03-08T01:09:01.512600+00:00, execution_date=20260308T010901, start_date=20260308T010903, end_date=20260308T010904
+[2026-03-08T01:09:04.467+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-03-08T01:09:04.520+0000] {taskinstance.py:3895} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-03-08T01:09:04.524+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

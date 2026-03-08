@@ -13,12 +13,16 @@ x-airflow-common: &airflow-common
     POSTGRES_USER: pipeline_user
     POSTGRES_PASSWORD: pipeline_pass
     POSTGRES_DB: batch_pipeline
+    DATABRICKS_HOST: ${DATABRICKS_HOST}
+    DATABRICKS_HTTP_PATH: ${DATABRICKS_HTTP_PATH}
+    DATABRICKS_TOKEN: ${DATABRICKS_TOKEN}
   volumes:
     - ./airflow/dags:/opt/airflow/dags
     - ./airflow/logs:/opt/airflow/logs
     - ./airflow/plugins:/opt/airflow/plugins
     - ./dbt_pipeline:/opt/dbt/batch_pipeline
     - ./dbt_profiles:/opt/dbt
+    - ./scripts:/opt/scripts
   depends_on:
     postgres:
       condition: service_healthy

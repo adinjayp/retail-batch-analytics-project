@@ -1,12 +1,11 @@
 batch_pipeline:
-  target: dev
+  target: databricks
   outputs:
-    dev:
-      type: postgres
-      host: postgres
-      port: 5432
-      user: pipeline_user
-      password: pipeline_pass
-      dbname: batch_pipeline
-      schema: staging
+    databricks:
+      type: databricks
+      catalog: workspace
+      schema: silver
+      host: "{{ env_var('DATABRICKS_HOST') }}"
+      http_path: "{{ env_var('DATABRICKS_HTTP_PATH') }}"
+      token: "{{ env_var('DATABRICKS_TOKEN') }}"
       threads: 4
